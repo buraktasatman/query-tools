@@ -1,0 +1,11 @@
+{
+  "server_name": "query-tools",
+  "server_version": "0.1.0",
+  "log_level": "INFO",
+  "timeout": 30.0,
+  "max_results": 100,
+  "custom_settings": {
+    "api_base_url": "https://api.example.com",
+    "enable_cache": true
+  }
+}

@@ -13,5 +13,6 @@ Bu dosya, geliştirme sürecindeki adımları, tamamlanan görevleri ve kaldığ
   - Madde 5 tamamlandı: Yeniden kullanılabilir `BaseMCPServer` sınıfı (`base_server.py`) tasarlandı, geliştirildi, `TODO.md` dosyasına numara ve kontrol kutularıyla eklendi ve `/home/burak/projects/ai/mcp-tools/mcp-tools-base/` dizinine kopyalanarak belgelendirildi (`README.md`).
   - Çevresel değişken yönetimi yerine `config.json` dosyasından konfigürasyon yönetimi yaklaşımı benimsendi (`TODO.md` güncellendi).
   - Madde 1.3.1 tamamlandı: `logging` modülü ile `sys.stderr` tabanlı loglama konfigürasyonu (`logging_config.py`) oluşturuldu, `server.py`, `main.py` ve `base_server.py` bileşenlerine entegre edildi (stdio çakışması önlendi).
+  - Madde 1.3.2 tamamlandı: `config.json` ve `config.json.example` oluşturuldu, `src/query_tools/config.py` ile Pydantic tabanlı `AppConfig` modeli ve dosya yükleme/hata yönetimi altyapısı geliştirildi ve `server.py`'ye entegre edildi.
 - **Mevcut Durum / Sonraki Adım:**
-  - Konfigürasyon ve Loglama Altyapısının devamı olan Madde 1.3.2 (`config.json` tabanlı konfigürasyon yönetimi altyapısının geliştirilmesi) ile devam edilebilir.
+  - Test Aracı (Test Tool) ve Yetenekleri (Bölüm 2: Örnek Araçlar Geliştirilmesi, `ping`/`echo` ve sorgu araçları, Pydantic şemaları) ile devam edilebilir.
