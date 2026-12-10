@@ -7,6 +7,9 @@ Bu dosya, geliştirme sürecindeki adımları, tamamlanan görevleri ve kaldığ
 ### 10 Aralık 2026
 - **Tamamlananlar:**
   - `mcp-tools/query-tools/GEMINI.md` proje kurallarına `PROGRESS.md` kuralı eklendi.
-  - Projenin temel iskeleti ve test tool gereksinimlerini içeren `TODO.md` dosyası oluşturuldu.
+  - Projenin temel iskeleti ve test tool gereksinimlerini içeren `TODO.md` dosyası oluşturuldu ve kullanıcı talebi doğrultusunda detaylı alt maddelere bölündü.
+  - Madde 1.1 tamamlandı: `pyproject.toml` ve `requirements.txt` bağımlılık yönetimi dosyaları (`mcp` SDK ve `pydantic` desteği ile) oluşturuldu.
+  - Madde 1.2 tamamlandı: `src/query_tools/` modüler dizin yapısı kuruldu, `MCPServer` tabanlı MCP sunucu instance'ı oluşturuldu ve `asyncio` tabanlı stdio transport giriş noktası (`main.py`) yapılandırıldı.
+  - Madde 5 tamamlandı: Yeniden kullanılabilir `BaseMCPServer` sınıfı (`base_server.py`) tasarlandı, geliştirildi, `TODO.md` dosyasına numara ve kontrol kutularıyla eklendi ve `/home/burak/projects/ai/mcp-tools/mcp-tools-base/` dizinine kopyalanarak belgelendirildi (`README.md`).
 - **Mevcut Durum / Sonraki Adım:**
-  - Proje iskeletinin (`pyproject.toml` / `requirements.txt` ve `main.py`) kurulması ve test tool'unun implementasyonuna başlanması bekleniyor.
+  - Konfigürasyon ve Loglama Altyapısı (Madde 1.3) veya diğer planlanan özelliklerle devam edilebilir.
