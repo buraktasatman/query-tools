@@ -1,6 +1,10 @@
 """MCP Server instance definition using MCPServer (MCP 2.x)."""
 
 from mcp.server import MCPServer
+from query_tools.logging_config import setup_logging
+
+# Setup stderr logging configuration to protect stdout JSON-RPC stream
+setup_logging()
 
 # Initialize MCPServer instance for Query Tools
 server = MCPServer(

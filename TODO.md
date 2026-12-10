@@ -11,8 +11,8 @@ Bu belge, `mcp-tools/query-tools` dizininde geliştirilecek Python tabanlı MCP 
        1.2.2. [x] Stdio transport üzerinden asenkron (`asyncio`) ana döngü / `run()` yapılandırması
        1.2.3. [x] Modüler proje dizin yapısının (`src/` veya benzeri paketleme) kurulması
    1.3. [ ] Konfigürasyon ve Loglama Altyapısı
-       1.3.1. [ ] `logging` modülü ile stderr tabanlı loglama konfigürasyonu (stdio çakışmasını önlemek için stdout yerine stderr kullanımı)
-       1.3.2. [ ] Çevresel değişkenler (`.env` veya `pydantic-settings`) ile konfigürasyon yönetimi altyapısı
+       1.3.1. [x] `logging` modülü ile stderr tabanlı loglama konfigürasyonu (stdio çakışmasını önlemek için stdout yerine stderr kullanımı)
+       1.3.2. [ ] `config.json` dosyasından konfigürasyon okunması ve yönetimi altyapısı
 
 2. [ ] **Test Aracı (Test Tool) ve Yetenekleri**
    2.1. [ ] Örnek Araçlar (Tools) Geliştirilmesi

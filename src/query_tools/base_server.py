@@ -6,6 +6,7 @@ import sys
 from typing import Any, Callable, TypeVar, Optional
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations, Annotations, Icon, ResourceSecurity
+from query_tools.logging_config import setup_logging
 
 _CallableT = TypeVar("_CallableT", bound=Callable[..., Any])
 
@@ -38,6 +39,7 @@ class BaseMCPServer:
         description: Optional[str] = None,
         log_level: str = "INFO",
     ) -> None:
+        setup_logging(log_level)
         self.server = MCPServer(
             name=name,
             version=version,
