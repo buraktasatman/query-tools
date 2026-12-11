@@ -16,3 +16,11 @@ Bu dosya, geliştirme sürecindeki adımları, tamamlanan görevleri ve kaldığ
   - Madde 1.3.2 tamamlandı: `config.json` ve `config.json.example` oluşturuldu, `src/query_tools/config.py` ile Pydantic tabanlı `AppConfig` modeli ve dosya yükleme/hata yönetimi altyapısı geliştirildi ve `server.py`'ye entegre edildi.
 - **Mevcut Durum / Sonraki Adım:**
   - Test Aracı (Test Tool) ve Yetenekleri (Bölüm 2: Örnek Araçlar Geliştirilmesi, `ping`/`echo` ve sorgu araçları, Pydantic şemaları) ile devam edilebilir.
+
+### 11 Aralık 2026
+- **Tamamlananlar:**
+  - Madde 2 tamamlandı: Pydantic tabanlı `ping`, `echo` ve simüle edilmiş `query` araçları eklendi.
+  - Madde 3 tamamlandı: `MCPError` ile standart hata yönetimi, JSON kaynakları ve `query-help` prompt'u eklendi.
+  - Madde 4 tamamlandı: Araç/resource/prompt ve gerçek stdio transport entegrasyon testleri oluşturuldu.
+  - MCP 2.3 SDK API'sine göre `BaseMCPServer` prompt desteği ve tür içe aktarmaları düzeltildi.
+  - `query-tools-mcp` console script giriş noktası eklendi.

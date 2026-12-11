@@ -4,8 +4,8 @@ import asyncio
 import logging
 import sys
 from typing import Any, Callable, TypeVar, Optional
-from mcp.server.mcpserver import MCPServer
-from mcp.types import ToolAnnotations, Annotations, Icon, ResourceSecurity
+from mcp.server.mcpserver import MCPServer, ResourceSecurity
+from mcp.types import ToolAnnotations, Annotations, Icon
 from query_tools.logging_config import setup_logging
 
 _CallableT = TypeVar("_CallableT", bound=Callable[..., Any])
@@ -52,6 +52,7 @@ class BaseMCPServer:
         # Register tools and resources defined by subclasses
         self.register_tools()
         self.register_resources()
+        self.register_prompts()
 
     def register_tools(self) -> None:
         """Override this method in subclasses to register MCP tools."""
@@ -59,6 +60,10 @@ class BaseMCPServer:
 
     def register_resources(self) -> None:
         """Override this method in subclasses to register MCP resources."""
+        pass
+
+    def register_prompts(self) -> None:
+        """Override this method in subclasses to register MCP prompts."""
         pass
 
     def tool(
@@ -106,6 +111,21 @@ class BaseMCPServer:
             annotations=annotations,
             meta=meta,
             security=security,
+        )
+
+    def prompt(
+        self,
+        name: str | None = None,
+        title: str | None = None,
+        description: str | None = None,
+        icons: list[Icon] | None = None,
+    ) -> Callable[[_CallableT], _CallableT]:
+        """Decorator shortcut to register a prompt on the underlying MCP server."""
+        return self.server.prompt(
+            name=name,
+            title=title,
+            description=description,
+            icons=icons,
         )
 
     async def run_stdio(self) -> None:

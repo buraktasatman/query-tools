@@ -12,8 +12,13 @@ async def main() -> None:
     await server.run_stdio_async()
 
 
-if __name__ == "__main__":
+def entrypoint() -> None:
+    """Synchronous package entry point for stdio transport."""
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
         sys.exit(0)
+
+
+if __name__ == "__main__":
+    entrypoint()

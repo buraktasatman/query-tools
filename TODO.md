@@ -10,29 +10,29 @@ Bu belge, `mcp-tools/query-tools` dizininde geliştirilecek Python tabanlı MCP 
        1.2.1. [x] `FastMCP` (veya `Server`) tabanlı MCP sunucu instance'ının oluşturulması
        1.2.2. [x] Stdio transport üzerinden asenkron (`asyncio`) ana döngü / `run()` yapılandırması
        1.2.3. [x] Modüler proje dizin yapısının (`src/` veya benzeri paketleme) kurulması
-   1.3. [ ] Konfigürasyon ve Loglama Altyapısı
+   1.3. [x] Konfigürasyon ve Loglama Altyapısı
        1.3.1. [x] `logging` modülü ile stderr tabanlı loglama konfigürasyonu (stdio çakışmasını önlemek için stdout yerine stderr kullanımı)
        1.3.2. [x] `config.json` dosyasından konfigürasyon okunması ve yönetimi altyapısı
 
-2. [ ] **Test Aracı (Test Tool) ve Yetenekleri**
-   2.1. [ ] Örnek Araçlar (Tools) Geliştirilmesi
-       2.1.1. [ ] Sistem durumunu veya echo girdisini döndüren `ping` / `echo` aracı
-       2.1.2. [ ] Temel veri sorgulama veya hesaplama simülasyonu yapan örnek sorgu aracı
-   2.2. [ ] Şema ve Tip Güvenliği
-       2.2.1. [ ] `pydantic` modelleri ile tool input/output validasyon şemalarının tanımlanması
-       2.2.2. [ ] Python type hints (`mypy` uyumlu) eksiksiz uygulanması
+2. [x] **Test Aracı (Test Tool) ve Yetenekleri**
+   2.1. [x] Örnek Araçlar (Tools) Geliştirilmesi
+       2.1.1. [x] Sistem durumunu veya echo girdisini döndüren `ping` / `echo` aracı
+       2.1.2. [x] Temel veri sorgulama veya hesaplama simülasyonu yapan örnek sorgu aracı
+   2.2. [x] Şema ve Tip Güvenliği
+       2.2.1. [x] `pydantic` modelleri ile tool input/output validasyon şemalarının tanımlanması
+       2.2.2. [x] Python type hints (`mypy` uyumlu) eksiksiz uygulanması
 
-3. [ ] **Hata Yönetimi, Kaynaklar (Resources) ve Standartlar**
-   3.1. [ ] Hata Yönetimi ve İstisnalar
-       3.1.1. [ ] MCP protocol exception handling ve standart error code yönetimi
-       3.1.2. [ ] Kullanıcı dostu ve loglanan hata mesajları
-   3.2. [ ] Kaynaklar (Resources) ve Prompt Tanımları
-       3.2.1. [ ] Temel MCP Resource veya Prompt stub'larının eklenmesi
+3. [x] **Hata Yönetimi, Kaynaklar (Resources) ve Standartlar**
+   3.1. [x] Hata Yönetimi ve İstisnalar
+       3.1.1. [x] MCP protocol exception handling ve standart error code yönetimi
+       3.1.2. [x] Kullanıcı dostu ve loglanan hata mesajları
+   3.2. [x] Kaynaklar (Resources) ve Prompt Tanımları
+       3.2.1. [x] Temel MCP Resource veya Prompt stub'larının eklenmesi
 
-4. [ ] **Test ve Doğrulama (Validation)**
-   4.1. [ ] Entegrasyon ve Fonksiyonel Testler
-       4.1.1. [ ] MCP Client/Server simülasyonu veya `pytest` tabanlı test senaryoları
-       4.1.2. [ ] Stdio transport üzerinden manuel veya otomatik testlerin gerçekleştirilmesi
+4. [x] **Test ve Doğrulama (Validation)**
+   4.1. [x] Entegrasyon ve Fonksiyonel Testler
+       4.1.1. [x] MCP Client/Server simülasyonu veya `pytest` tabanlı test senaryoları
+       4.1.2. [x] Stdio transport üzerinden manuel veya otomatik testlerin gerçekleştirilmesi
 
 5. [x] **Yeniden Kullanılabilir MCP Base Sınıfı (Reusable MCP Base Class)**
    5.1. [x] `BaseMCPServer` sınıfının tasarlanması ve geliştirilmesi (`base_server.py`)
