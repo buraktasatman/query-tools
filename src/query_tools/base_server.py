@@ -4,15 +4,21 @@ import asyncio
 import logging
 import sys
 from typing import Any, Callable, TypeVar, Optional
-from mcp.server.mcpserver import MCPServer, ResourceSecurity
+from mcp.server.mcpserver import (
+    MCPServer,
+    ResourceSecurity,
+)
 from mcp.types import ToolAnnotations, Annotations, Icon
 from query_tools.logging_config import setup_logging
 
-_CallableT = TypeVar("_CallableT", bound=Callable[..., Any])
+_CallableT = TypeVar(
+    "_CallableT", bound=Callable[..., Any]
+)
 
 
 class BaseMCPServer:
-    """Base class for building custom Model Context Protocol (MCP) tool servers.
+    """Base class for building custom Model
+    Context Protocol (MCP) tool servers.
 
     To create a new MCP server:
     1. Subclass `BaseMCPServer`.
@@ -56,17 +62,14 @@ class BaseMCPServer:
 
     def register_tools(self) -> None:
         """Override this method in subclasses to register MCP tools."""
-        pass
 
     def register_resources(self) -> None:
         """Override this method in subclasses to register MCP resources."""
-        pass
 
     def register_prompts(self) -> None:
         """Override this method in subclasses to register MCP prompts."""
-        pass
 
-    def tool(
+    def tool(  # pylint: disable=too-many-arguments,too-many-positional-arguments  # noqa: E501
         self,
         name: str | None = None,
         title: str | None = None,
@@ -75,8 +78,12 @@ class BaseMCPServer:
         icons: list[Icon] | None = None,
         meta: dict[str, Any] | None = None,
         structured_output: bool | None = None,
-    ) -> Callable[[_CallableT], _CallableT]:
-        """Decorator shortcut to register a tool on the underlying MCP server."""
+    ) -> Callable[
+        [_CallableT], _CallableT
+    ]:
+        """Decorator shortcut to register a tool
+        on the underlying MCP server.
+        """
         return self.server.tool(
             name=name,
             title=title,
@@ -87,7 +94,7 @@ class BaseMCPServer:
             structured_output=structured_output,
         )
 
-    def resource(
+    def resource(  # pylint: disable=too-many-arguments,too-many-positional-arguments  # noqa: E501
         self,
         uri: str,
         *,
@@ -99,8 +106,12 @@ class BaseMCPServer:
         annotations: Annotations | None = None,
         meta: dict[str, Any] | None = None,
         security: ResourceSecurity | None = None,
-    ) -> Callable[[_CallableT], _CallableT]:
-        """Decorator shortcut to register a resource on the underlying MCP server."""
+    ) -> Callable[
+        [_CallableT], _CallableT
+    ]:
+        """Decorator shortcut to register a resource
+        on the underlying MCP server.
+        """
         return self.server.resource(
             uri=uri,
             name=name,
@@ -119,8 +130,12 @@ class BaseMCPServer:
         title: str | None = None,
         description: str | None = None,
         icons: list[Icon] | None = None,
-    ) -> Callable[[_CallableT], _CallableT]:
-        """Decorator shortcut to register a prompt on the underlying MCP server."""
+    ) -> Callable[
+        [_CallableT], _CallableT
+    ]:
+        """Decorator shortcut to register a prompt
+        on the underlying MCP server.
+        """
         return self.server.prompt(
             name=name,
             title=title,
@@ -133,7 +148,9 @@ class BaseMCPServer:
         await self.server.run_stdio_async()
 
     def main(self) -> None:
-        """Synchronous entry point for running the MCP server via stdio transport."""
+        """Synchronous entry point for running
+        MCP server via stdio transport.
+        """
         try:
             asyncio.run(self.run_stdio())
         except KeyboardInterrupt:

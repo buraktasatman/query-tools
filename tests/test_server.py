@@ -10,6 +10,7 @@ from query_tools.server import server
 
 
 def test_server_lists_and_calls_tools() -> None:
+    """Test listing and calling ping, echo, and query tools."""
     async def scenario() -> None:
         tools = await server.list_tools()
         assert {tool.name for tool in tools} >= {"ping", "echo", "query"}
@@ -18,7 +19,9 @@ def test_server_lists_and_calls_tools() -> None:
         assert ping.is_error is False
         assert ping.structured_content["status"] == "ok"
 
-        echo = await server.call_tool("echo", {"payload": {"message": "hello"}})
+        echo = await server.call_tool(
+            "echo", {"payload": {"message": "hello"}}
+        )
         assert echo.is_error is False
         assert echo.structured_content["echoed"] == "hello"
 
@@ -33,6 +36,7 @@ def test_server_lists_and_calls_tools() -> None:
 
 
 def test_server_lists_resources_and_prompt() -> None:
+    """Test listing and reading resources and getting prompts."""
     async def scenario() -> None:
         resources = await server.list_resources()
         assert {str(resource.uri) for resource in resources} >= {
@@ -53,6 +57,10 @@ def test_server_lists_resources_and_prompt() -> None:
 
 
 def test_stdio_transport() -> None:
+    """Test stdio transport client/server session initialization
+
+    and tool listing.
+    """
     async def scenario() -> None:
         parameters = StdioServerParameters(
             command=sys.executable,

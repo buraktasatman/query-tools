@@ -13,25 +13,35 @@ from query_tools.config import load_config
 
 
 class EchoInput(BaseModel):
+    """Input model for echo tool."""
+
     message: str = Field(..., min_length=1, description="Message to echo")
 
 
 class EchoOutput(BaseModel):
+    """Output model for echo tool."""
+
     echoed: str
 
 
 class PingOutput(BaseModel):
+    """Output model for ping tool."""
+
     status: str
     timestamp: float
     platform: str
 
 
 class QueryInput(BaseModel):
+    """Input model for simulated query tool."""
+
     query: str = Field(..., min_length=1, description="Query text")
     limit: int = Field(default=10, ge=1, le=100)
 
 
 class QueryOutput(BaseModel):
+    """Output model for simulated query tool."""
+
     query: str
     limit: int
     matches: list[str]
@@ -39,7 +49,10 @@ class QueryOutput(BaseModel):
 
 
 class QueryToolsServer(BaseMCPServer):
-    """MCP server providing ping, echo, query, resource, and prompt examples."""
+    """MCP server providing ping, echo, query, resource,
+
+    and prompt examples.
+    """
 
     def __init__(self) -> None:
         self.app_config = load_config()
@@ -47,7 +60,10 @@ class QueryToolsServer(BaseMCPServer):
             name=self.app_config.server_name,
             version=self.app_config.server_version,
             title=f"{self.app_config.server_name.title()} MCP Server",
-            description="MCP server providing data query and information retrieval tools.",
+            description=(
+                "MCP server providing data query "
+                "and information retrieval tools."
+            ),
             log_level=self.app_config.log_level,
         )
 
@@ -90,7 +106,11 @@ class QueryToolsServer(BaseMCPServer):
                 )
             except Exception as exc:
                 logging.getLogger("query_tools").exception("Query tool failed")
-                raise MCPError(code=-32000, message="Query execution failed", data={"reason": str(exc)})
+                raise MCPError(
+                    code=-32000,
+                    message="Query execution failed",
+                    data={"reason": str(exc)},
+                ) from exc
 
     def register_resources(self) -> None:
         @self.resource(
@@ -125,7 +145,10 @@ class QueryToolsServer(BaseMCPServer):
             description="Generate guidance for constructing a query.",
         )
         def query_help(topic: str = "general") -> str:
-            return f"Create a focused query about '{topic}' and use the query tool with an appropriate limit."
+            return (
+                f"Create a focused query about '{topic}' "
+                "and use the query tool with an appropriate limit."
+            )
 
 
 query_tools_server = QueryToolsServer()

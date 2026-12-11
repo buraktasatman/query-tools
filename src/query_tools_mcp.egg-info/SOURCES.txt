@@ -8,5 +8,7 @@ src/query_tools/server.py
 src/query_tools_mcp.egg-info/PKG-INFO
 src/query_tools_mcp.egg-info/SOURCES.txt
 src/query_tools_mcp.egg-info/dependency_links.txt
+src/query_tools_mcp.egg-info/entry_points.txt
 src/query_tools_mcp.egg-info/requires.txt
 src/query_tools_mcp.egg-info/top_level.txt
+tests/test_server.py
